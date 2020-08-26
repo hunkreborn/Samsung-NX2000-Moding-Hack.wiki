@@ -1,0 +1,91 @@
+###  When you connect to Telnet, you'll be able to check, change and copy stuff from the camera.
+
+<pre>************************************************************
+*                 SAMSUNG LINUX PLATFORM                   *
+************************************************************
+
+nx2000:/#
+</pre>
+
+First we need to gather the list for the hex codes and their descriptions.
+
+For this we'll be using the command Prefman.
+Type prefman and you should get this
+
+<pre>nx2000:/# prefman
+Usage: prefman {Command} [ARGS..]
+
+Preference manager utility.
+
+Preference IDs:
+   0 : system
+   1 : application
+   2 : line
+   3 : system_rw
+
+Commands:
+   load {ID...}      Load preference data with 'ID' to memory from mtd
+                     If 'ID' isn't given, load all existing preference data
+   save {ID...}      Save preference data with 'ID' to mtd from memory
+                     If 'ID' isn't given, save all existing preference data
+   reset {ID...}     Reset preference data to default with 'ID' to memory from mtd
+                     If 'ID' isn't given, reset all existing preference data
+
+   dump [ID]         Dump preference data in memory with hex format into stdout.
+   info [ID]         Show offset information for preference into stdout.
+
+   get [ID] [offset] [type]          Get data at offset in memory.
+   set [ID] [offset] [type] [value]  Set data at offset in memory.
+   addr [ID] {offset} {type} {value} Get addr corresponding to pref data and set in memory.
+
+   load_file [ID] [file]  Load preference data with 'ID' to memory from the file
+   save_file [ID] [file]  Save preference data with 'ID' to mtd to the file</pre>
+
+We're gonna need the Preference IDs to search for each hexadecimal. 0 = System, 1 = Application, 2 = line and 3 = system_rw
+* 0 System: have Checksums and body Headers, we don't need to change anything here, please ### ignore it (### seriously, ignore it.).
+* 1 Apllication: Thats where everything you need to mod is, but go with caution.
+* 2 Line: Command lines from the camera, from scripts and autoexecs (Ignore it.)
+* 3 System_RW: Here you can find informations about the camera, like Shutter Count, Turn on Count and so on.
+}
+
+
+
+NOW LET'S REMOVE THE NO LENS LIMITATION!
+
+<pre>nx2000:/# prefman info 1
+------------------------------------------------
+     Offset    Size    Name    [application]
+------------------------------------------------
+ 0x00000008    0004    APPPREF_FNO_INDEX
+ 0x0000000c    0004    APPPREF_FNO_INDEX_OTHER_MODE
+ 0x00000010    0004    APPPREF_SHUTTER_SPEED_INDEX
+ 0x00000014    0004    APPPREF_SHUTTER_SPEED_INDEX_OTHER_MODE
+ 0x00000018    0004    APPPREF_EVC</pre>
+
+A full list of applications will appear, there we can get the Hex code for each function and change it. This will have the same effect as the Developer/Hidden menu have in others NX cameras.
+
+Copy the list to Notepad++ or any editor that enables search. This will help a lot since theres A LOT of stuff in there.
+
+Search for "APPPREF_B_ENABLE_NO_LENS_RELEASE" and you should get the following
+
+<pre>0x0000030c    0004    APPPREF_B_ENABLE_NO_LENS_RELEASE</pre>
+
+Okay, now we know the Hex for enabling No Lens Release shutter! Great, lets check it.
+
+Its not necessary to type the whole hexadecimal, just 0x and the last three numbers, e.g. 0x0000030c becomes 0x30c.
+
+<pre>nx2000:/# prefman get 1 0x30c l
+[application] in memory:
+
+
+ value = 0 (0x00000000)</pre>
+
+Value = 0 means that it is not enabled. To change this use <pre>prefman SET</pre>
+
+<pre>nx2000:/# prefman set 1 0x30c l 1
+[application] in memory:
+value = 1 (0x00000001)</pre>
+
+Okay, now you can use manual lenses with any adapter! Hooray!!!!
+
+
