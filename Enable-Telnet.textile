@@ -8,21 +8,21 @@ A Windows (in Windows) will open with a feel options and check boxes, find Telne
 
 Now, to the camera!
 
-Make a notepad file with the name "`autoexec.sh`"
+Make a notepad file with the name "autoexec.sh"
 
 Inside it, paste the code:
 
-`#!/bin/sh`
+<pre><code>#!/bin/sh
 
-`mkdir -p /dev/pts`
-`mount -t devpts none /dev/pts`
+mkdir -p /dev/pts
+mount -t devpts none /dev/pts
 
-`telnetd -l /bin/bash -F > /mnt/mmc/telnetd.log 2>&1 &`
+telnetd -l /bin/bash -F > /mnt/mmc/telnetd.log 2>&1 &
 
-`inetd /mnt/mmc/inetd.conf`
+inetd /mnt/mmc/inetd.conf
 
-`/mnt/mmc/remote/start.sh`
-`/mnt/mmc/remote/connect.sh`
+/mnt/mmc/remote/start.sh
+/mnt/mmc/remote/connect.sh</code></pre>
 
 
 Save it and place the file in the camera's SD Card.
@@ -40,7 +40,7 @@ Use the MAC you got from the camera to identify it and write down the IP.
 
 Okay, until now it was really simple, now things get more "NEO". 
 
-`Start menu > CMD > Change the color font for Lime and HACK$$!`
+Start menu > CMD > Change the color font for Lime and HACK$$!
 
 In CMD, type> Telnet "Ip from camera". E.g.: Telnet 192.168.1.1.
 
