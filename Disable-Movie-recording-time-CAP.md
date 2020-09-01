@@ -34,4 +34,6 @@ _Value = 1 means that its enabled! Great!_
 
 **_**Thats it! Reboot the camera and enjoy your eternal recordings!**_**
 
+**_**Remember to format your SD using exFAT for files above 4GB.**_**
+
 **_**Pro Tip, be careful with heating, recording for a long period may damage your camera internal components. Use with caution.**_**
